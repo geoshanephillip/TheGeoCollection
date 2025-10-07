@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>THE GEO COLLECTION</title>
+  <style>
+    :root {
+      --bg: #000;
+      --text: #e0e0e0;
+      --muted: #9ca3af;
+      --accent: #60a5fa;
+      --gap: 36px;
+    }
+    * { box-sizing: border-box; margin:0; padding:0; }
+    html, body { height:100%; }
+    body {
+      font-family: Inter, system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Blue glow sides */
+    body::before, body::after {
+      content:"";
+      position: fixed;
+      top:0; bottom:0;
+      width:160px;
+      pointer-events: none;
+      background: radial-gradient(circle at center, rgba(96,165,250,0.25), transparent 70%);
+      z-index:0;
+    }
+    body::before{ left:-60px; }
+    body::after{ right:-60px; }
+
+    main {
+      opacity:0;
+      transform: translateY(10px);
+      transition: opacity 1s ease, transform 1s ease;
+      position: relative;
+      z-index:1;
+      padding:60px 20px 120px;
+      width:100%;
+      max-width: 1400px;
+    }
+    .loaded main{ opacity:1; transform:translateY(0); }
+
+    h1{
+      font-size: clamp(30px, 6vw, 56px);
+      font-weight:700;
+      letter-spacing:0.15em;
+      text-transform: uppercase;
+      margin-bottom:10px;
+    }
+    .subtitle{
+      color: var(--muted);
+      font-size:14px;
+      margin-bottom:50px;
+    }
+
+    /* Gallery: flex wrap for responsiveness */
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--gap);
+    }
+
+    /* Cards with fixed height for balanced layout */
+.card {
+  display: inline-block;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(96,165,250,0.2);
+  border-radius: 14px;
+  box-shadow: 0 0 30px rgba(96,165,250,0.15);
+  overflow: hidden;
+  transition: transform 0.8s cubic-bezier(.2,.9,.25,1), opacity 0.8s ease, box-shadow 0.4s ease;
+  transform: translateY(30px);
+  opacity:0;
+  max-width: 400px;   /* limits wide images */
+  width: 90%;         /* scales nicely on small screens */
+  min-height: 180px;  /* prevents extremely short images */
+}
+
+.thumb {
+  width: 100%;
+  height: auto;       /* natural aspect ratio */
+  display: block;
+  filter: brightness(0.9);
+  transition: filter 0.3s ease;
+    }
+    .card.in-view { transform: translateY(0); opacity:1; }
+    .card:hover { box-shadow: 0 0 40px rgba(96,165,250,0.3); transform: translateY(-6px); }
+    .card:hover .thumb { filter: brightness(1); }
+
+    .meta {
+      padding: 8px 0;
+      font-size: 14px;
+      color: var(--muted);
+      background: rgba(0,0,0,0.2);
+    }
+
+    /* Editable bottom box */
+    .bottom-box {
+      margin-top:80px;
+      background: rgba(255,255,255,0.05);
+      border:1px solid rgba(96,165,250,0.2);
+      border-radius:12px;
+      padding:24px;
+      min-height:140px;
+      width:90%;
+      max-width:800px;
+      color: var(--text);
+      outline:none;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+      margin-left:auto;
+      margin-right:auto;
+    }
+    .bottom-box:focus {
+      box-shadow: 0 0 24px rgba(96,165,250,0.4);
+      border-color: rgba(96,165,250,0.6);
+    }
+
+    footer {
+      color: var(--muted);
+      font-size:13px;
+      margin-top:40px;
+    }
+
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>THE GEO COLLECTION</h1>
+      <div class="subtitle">Minimal geometry. Studio portfolio.</div>
+    </header>
+
+    <section class="gallery">
+      <div class="card">
+        <img class="thumb" src="Spi.png" alt="Spider-Man">
+        <div class="meta">Spider-Man - Anti-Ock suit Rendition • 2025</div>
+      </div>
+      <div class="card">
+        <img class="thumb" src="new.png" alt="Family Portrait">
+        <div class="meta">Family Portrait for the Streamer <a href="https://www.twitch.tv/abyssastray" style="color:#60a5fa;">AbyssAstray</a> • 2025</div>
+      </div>
+      <div class="card">
+        <img class="thumb" src="Human.png" alt="OC: The Shadow">
+        <div class="meta">OC: The Shadow • 2025</div>
+      </div>
+      <div class="card">
+        <img class="thumb" src="bot.png" alt="Fanart ChukChan">
+        <div class="meta">Some Fanart for the streamer <a href="https://www.twitch.tv/chuk_chan" style="color:#60a5fa;">ChukChan</a> • 2025</div>
+      </div>
+      <div class="card">
+        <img class="thumb" src="inktober.png" alt="Geo Study 05">
+        <div class="meta">Shattered Dimensions • 2025</div>
+      </div>
+      <div class="card">
+        <img class="thumb" src="logo.jpg" alt="Geo Study 06">
+        <div class="meta">Logo of the company "IndoMold Connect" • 2025</div>
+      </div>
+    </section>
+
+    <section>
+      <div contenteditable="true" class="bottom-box" id="artistBox">
+        <strong>Artist statement / description (edit me)</strong>
+        <p style="margin-top:8px;color:var(--muted);">Replace this with your statement or contact info. Edits here won't save automatically — copy and paste your final text back into this file to keep it.</p>
+      </div>
+    </section>
+
+    <footer>© 2025 THE GEO COLLECTION</footer>
+  </main>
+
+  <script>
+    window.addEventListener('load', () => document.body.classList.add('loaded'));
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('in-view');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.card').forEach(card => observer.observe(card));
+  </script>
+</body>
+</html>
